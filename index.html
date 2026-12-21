@@ -58,15 +58,15 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px}
       <div class="brand"><img class="logo" data-asset="logo" alt="شركة رواحل المشاعر"><div><h1>متابعة الرحلات</h1><div class="date" id="today"></div></div></div>
       <div class="side" id="side" hidden>
         <div class="user"><span>أهلًا، <b id="uName"></b></span><button id="logoutBtn">خروج</button></div>
-        <button class="add" id="addBtn">+ رحلة جديدة</button>
+        <button class="add" id="addBtn">+ أمر إيجار جديد</button>
       </div>
     </div>
     <div id="appHead" hidden>
       <div class="figs">
-        <button class="fig" data-when="today"><b class="num" id="sToday">0</b><span>رحلات اليوم</span></button>
-        <button class="fig" data-when="week"><b class="num" id="sWeek">0</b><span>خلال 7 أيام</span></button>
+        <button class="fig" data-when="today"><b class="num" id="sToday">0</b><span>مراحل اليوم</span></button>
+        <button class="fig" data-when="week"><b class="num" id="sWeek">0</b><span>مراحل خلال 7 أيام</span></button>
         <button class="fig" data-when="unpaid"><b class="num" id="sUnpaid">0</b><span>بانتظار الدفع</span></button>
-        <button class="fig warn" data-when="late"><b class="num" id="sLate">0</b><span>تحتاج متابعة</span></button>
+        <button class="fig warn" data-when="late"><b class="num" id="sLate">0</b><span>مراحل تحتاج متابعة</span></button>
       </div>
       <nav class="tabs" role="tablist">
         <button class="tab" role="tab" data-view="trips" aria-selected="true">الرحلات</button>
@@ -158,12 +158,32 @@ td select{min-height:36px;border:1px solid var(--line);border-radius:8px;backgro
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
 .count{font-size:14px;color:var(--mut);margin:0 0 8px}
 @media(max-width:700px){.stack td.acts-td{padding-inline-start:0}.stack td.acts-td::before{display:none}.acts{justify-content:flex-start}}
+.ords{display:grid;gap:14px;margin-bottom:24px}
+.ord{border:1px solid var(--line);border-radius:14px;background:var(--field);overflow:hidden}
+.ord.late{border-inline-start:4px solid var(--coral)}
+.oh{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--card)}
+.oh .who{display:flex;flex-direction:column;gap:2px}
+.oh .nm{font-size:18px}
+.ono{font-size:13px;color:var(--mut)}.ono b{font-size:16px;color:var(--ink);font-weight:700;margin-inline-start:4px}
+.oside{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oside select{min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 6px;font-size:14px}
+.legs{list-style:none;margin:0;padding:0}
+.leg{display:grid;grid-template-columns:28px 92px minmax(0,1.4fr) minmax(0,1.2fr) 70px 140px;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}
+.leg.isToday{background:var(--today)}
+.leg.dim{opacity:.45}
+.leg .n{width:24px;height:24px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.route{font-weight:700}.route i{font-style:normal;color:var(--gold);margin:0 6px}
+.bus{font-size:14px;color:var(--mut)}.bus b{color:var(--ink)}
+.leg select{min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 6px;font-size:14px;width:100%}
+.leg .lt{color:var(--coral);font-size:12px;font-weight:700}
+.onote{padding:8px 16px 12px;font-size:14px;color:var(--mut);border-top:1px dashed var(--line)}
+@media(max-width:760px){.leg{grid-template-columns:24px auto minmax(0,1fr);row-gap:6px}.leg .when{grid-column:2/-1}.leg .bus{grid-column:2}.leg select{grid-column:3}}
 </style>
 <main class="wrap" id="appMain" hidden>
 <div class="note" id="migNote" hidden><span>عندك <b id="migN"></b> رحلة محفوظة على هذا الجهاز من النسخة القديمة.</span><button class="btn pri" id="migBtn">انقلها لقاعدة البيانات</button></div>
 <section id="v-trips">
   <div class="filters">
-    <input id="q" type="search" placeholder="ابحث باسم العميل أو رقمه أو أمر الإيجار">
+    <input id="q" type="search" placeholder="ابحث باسم العميل أو رقمه أو أمر الإيجار أو المدينة">
     <select id="fWhen" aria-label="الفترة"><option value="all">كل التواريخ</option><option value="today">اليوم</option><option value="week">خلال 7 أيام</option><option value="upcoming">القادمة</option><option value="late">تحتاج متابعة</option><option value="past">السابقة</option><option value="unpaid">بانتظار الدفع</option></select>
     <select id="fType" aria-label="نوع الرحلة"><option value="">كل الأنواع</option></select>
     <select id="fStatus" aria-label="الحالة"><option value="">كل الحالات</option></select>
@@ -266,25 +286,35 @@ footer b{color:var(--ink)}
 .toast.bad{background:#7a2c1c}
 .toast button{background:var(--gold);color:#24211e;border:0;border-radius:8px;min-height:38px;padding:0 14px;font-weight:700;cursor:pointer}
 </style>
+<style>
+.lgs{display:grid;gap:10px;margin:6px 0 10px}
+.lg{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lg .lhd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.lg label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.lg input,.lg select{min-height:42px;border:1px solid var(--line);border-radius:9px;background:var(--field);padding:0 10px;font-size:16px;color:var(--ink)}
+.lg .w2{grid-column:span 2}
+.rm{border:0;background:none;color:var(--coral);cursor:pointer;min-height:36px;padding:0 8px;font-size:14px}
+.addleg{width:100%;min-height:44px;border:1px dashed var(--gold);border-radius:10px;background:none;cursor:pointer;color:var(--ink);font-weight:500}
+.sec{font-size:15px;font-weight:700;margin:16px 0 6px;color:var(--ink)}
+@media(max-width:560px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<datalist id="cities"><option>الهفوف</option><option>مكة</option><option>المدينة</option><option>جدة</option><option>مطار جدة</option><option>مطار المدينة</option><option>الرياض</option><option>الدمام</option><option>الطائف</option><option>المشاعر</option></datalist>
 <div class="ov" id="ov" hidden>
   <form class="dlg" id="form" novalidate>
-    <h2 id="fTitle">رحلة جديدة</h2>
+    <h2 id="fTitle">أمر إيجار جديد</h2>
     <input type="hidden" id="f-id">
     <div class="fg">
       <label class="full">اسم العميل *<input id="f-name" autocomplete="off"></label>
-      <label>التاريخ *<input id="f-date" type="date"></label>
-      <label>الوقت<input id="f-time" type="time"></label>
       <label>رقم العميل<input id="f-phone" inputmode="tel" autocomplete="off" style="direction:ltr;text-align:right"></label>
       <label>أمر الإيجار<input id="f-order" autocomplete="off" style="direction:ltr;text-align:right"></label>
-      <div class="full"><div style="font-size:14px;color:var(--mut);margin-bottom:5px">نوع الرحلة</div><div class="seg" id="segType"></div><input type="hidden" id="f-type"></div>
-      <label>حالة الرحلة<select id="f-status"></select></label>
       <label>حالة الدفع<select id="f-pay"></select></label>
-      <label>عدد الباصات<input id="f-buses" type="number" min="0" inputmode="numeric"></label>
-      <label>المسار / المكان<input id="f-route" autocomplete="off" placeholder="مثال: المطار ← الفندق"></label>
-      <label class="full">ملاحظات<textarea id="f-notes"></textarea></label>
+      <label>ملاحظات<input id="f-notes" autocomplete="off"></label>
     </div>
+    <div class="sec">مراحل الرحلة</div>
+    <div class="lgs" id="lgs"></div>
+    <button type="button" class="addleg" id="addLeg">+ مرحلة</button>
     <div class="err" id="fErr"></div>
-    <div class="dfoot"><button class="btn pri" type="submit" id="saveBtn">حفظ</button><button class="btn" type="button" id="cancelBtn">إلغاء</button></div>
+    <div class="dfoot"><button class="btn pri" type="submit" id="saveBtn">حفظ</button><button class="btn" type="button" id="cancelBtn">إلغاء</button><button class="btn" type="button" id="mergeBtn" hidden>أضف المراحل للأمر الموجود</button></div>
   </form>
 </div>
 <div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="undoBtn" hidden>تراجع</button></div>
