@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متابعة الرحلات | رواحل المشاعر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fcfaf7,#161412);--ink:light-dark(#24211e,#ede6dd);--mut:light-dark(#7a6e62,#a99d90);--line:light-dark(#e8ded2,#35312c);--card:light-dark(#f4ece2,#1f1d1a);--g:light-dark(#24211e,#211e1b);--gi:light-dark(#24211e,#d4b392);--gold:#ba9672;--coral:light-dark(#b4472f,#e8836b);--today:light-dark(#f7f0e7,#2a2520);--field:light-dark(#fff,#1f1d1a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"Inter Tight","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--gi)}.btn.pri{background:var(--gi);color:light-dark(#fff,#161412);border-color:transparent}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff;padding:28px 0 0;position:relative;overflow:hidden}
+header .wrap{position:relative}
+.pat{position:absolute;left:0;bottom:0;width:min(600px,75%);opacity:.16;pointer-events:none}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;gap:20px;align-items:center}
+.logo{height:104px;width:auto;flex:none;padding-inline-end:20px;border-inline-end:1px solid #ba967266}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px}
+.date{color:#d9c3a9;font-size:15px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.user{display:flex;gap:10px;align-items:center;font-size:14px;color:#dccfc1}
+.user b{color:#fff;font-weight:500}
+.user button{background:none;border:1px solid #ffffff40;color:#fff;border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer}
+.add{background:var(--gold);color:#24211e;border:0;font-weight:700;min-height:48px;padding:0 22px;border-radius:12px;cursor:pointer;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px;border-top:1px solid #ffffff2e}
+.fig{padding:16px 0 18px;padding-inline-end:12px;border-inline-start:1px solid #ffffff2e;padding-inline-start:16px;cursor:pointer;background:none;border-top:0;border-bottom:0;border-inline-end:0;color:#fff;text-align:start}
+.fig:first-child{border-inline-start:0;padding-inline-start:0}
+.fig b{display:block;font-size:clamp(30px,5vw,46px);line-height:1.1}
+.fig span{font-size:14px;color:#dccfc1}.fig.warn b{color:#e8836b}
+.tabs{display:flex;gap:4px;margin-top:6px;overflow-x:auto}
+.tab{background:none;border:0;color:#dccfc1;padding:12px 18px;min-height:44px;cursor:pointer;border-radius:10px 10px 0 0;font-weight:500;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 var(--gold)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:99px;background:#e8836b;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.hpad{height:28px}
+@media(max-width:600px){.logo{height:70px;padding-inline-end:14px}.brand{gap:14px}.side{align-items:stretch;width:100%}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){border-inline-start:0;padding-inline-start:0}.fig:nth-child(n+3){border-top:1px solid #ffffff2e}}
+</style>
+<header>
+  <img class="pat" data-asset="patw" alt="">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><img class="logo" data-asset="logo" alt="شركة رواحل المشاعر"><div><h1>متابعة الرحلات</h1><div class="date" id="today"></div></div></div>
+      <div class="side" id="side" hidden>
+        <div class="user"><span>أهلًا، <b id="uName"></b></span><button id="logoutBtn">خروج</button></div>
+        <button class="add" id="addBtn">+ رحلة جديدة</button>
+      </div>
+    </div>
+    <div id="appHead" hidden>
+      <div class="figs">
+        <button class="fig" data-when="today"><b class="num" id="sToday">0</b><span>رحلات اليوم</span></button>
+        <button class="fig" data-when="week"><b class="num" id="sWeek">0</b><span>خلال 7 أيام</span></button>
+        <button class="fig" data-when="unpaid"><b class="num" id="sUnpaid">0</b><span>بانتظار الدفع</span></button>
+        <button class="fig warn" data-when="late"><b class="num" id="sLate">0</b><span>تحتاج متابعة</span></button>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab" role="tab" data-view="trips" aria-selected="true">الرحلات</button>
+        <button class="tab" role="tab" data-view="calendar" aria-selected="false">التقويم</button>
+        <button class="tab" role="tab" data-view="backup" aria-selected="false">التصدير والنسخ</button>
+        <button class="tab" role="tab" data-view="users" aria-selected="false" id="usersTab" hidden>المستخدمين<span class="badge num" id="pendBadge" hidden></span></button>
+      </nav>
+    </div>
+    <div class="hpad" id="hpad"></div>
+  </div>
+</header>
+
+<style>
+.gate{max-width:460px;margin:-1px auto 0;padding:32px 16px 56px}
+.card{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:24px;background:var(--field)}
+.card h2{margin:0 0 6px;font-size:26px;line-height:1.2}.card p{margin:0 0 18px;color:var(--mut)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:20px;background:var(--card);padding:4px;border-radius:12px}
+.seg2 button{min-height:42px;border:0;border-radius:9px;background:none;cursor:pointer;font-weight:500;color:var(--mut)}
+.seg2 button[aria-selected=true]{background:var(--field);color:var(--ink);box-shadow:0 1px 3px #0002}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mut);margin-bottom:14px}
+.fld input{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink)}
+.ltr{direction:ltr;text-align:right}
+.card .btn.pri{width:100%;min-height:50px;font-size:17px}
+.amsg{min-height:1.4em;margin-top:12px;font-size:15px}.amsg.bad{color:var(--coral)}.amsg.ok{color:var(--gi)}
+.wait{text-align:center}.wait .ring{width:64px;height:64px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);margin:0 auto 16px;animation:spin 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading{padding:80px 16px;text-align:center;color:var(--mut)}
+</style>
+<div class="loading" id="loadingView">جاري التحميل…</div>
+
+<section class="gate" id="authView" hidden>
+  <div class="card">
+    <div class="seg2" role="tablist">
+      <button type="button" id="tLogin" aria-selected="true">تسجيل الدخول</button>
+      <button type="button" id="tSignup" aria-selected="false">طلب حساب جديد</button>
+    </div>
+    <form id="loginForm" novalidate>
+      <h2>تسجيل الدخول</h2>
+      <p>ادخل بإيميلك وكلمة المرور.</p>
+      <label class="fld">الإيميل<input id="liEmail" type="email" autocomplete="email" class="ltr"></label>
+      <label class="fld">كلمة المرور<input id="liPass" type="password" autocomplete="current-password" class="ltr"></label>
+      <button class="btn pri" type="submit">دخول</button>
+      <div class="amsg" id="liMsg"></div>
+    </form>
+    <form id="signupForm" novalidate hidden>
+      <h2>طلب حساب جديد</h2>
+      <p>بعد التسجيل يوصل طلبك للأدمن، وتقدر تدخل بعد موافقته.</p>
+      <label class="fld">الاسم<input id="suName" autocomplete="name"></label>
+      <label class="fld">الإيميل<input id="suEmail" type="email" autocomplete="email" class="ltr"></label>
+      <label class="fld">كلمة المرور (8 أحرف على الأقل)<input id="suPass" type="password" autocomplete="new-password" class="ltr"></label>
+      <button class="btn pri" type="submit">إرسال الطلب</button>
+      <div class="amsg" id="suMsg"></div>
+    </form>
+  </div>
+</section>
+
+<section class="gate" id="pendingView" hidden>
+  <div class="card wait">
+    <div class="ring" id="waitRing"></div>
+    <h2 id="pTitle">طلبك بانتظار موافقة الأدمن</h2>
+    <p id="pText">سجّلنا حسابك، وأول ما يوافق الأدمن تقدر تدخل. الصفحة تتحدث لحالها.</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" id="recheckBtn" style="width:auto">تحديث الحالة</button><button class="btn" id="logout2">تسجيل الخروج</button></div>
+  </div>
+</section>
+
+<style>
+.note{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--card);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:15px}
+.note .btn{min-height:38px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.filters input,.filters select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;font-size:16px}
+.filters input{flex:1 1 220px}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;color:var(--mut);font-weight:500;text-align:start;padding:10px 8px;border-bottom:2px solid var(--gold)}
+tbody tr:hover{background:var(--card)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.isToday{background:var(--today)}
+tr.isLate td:first-child{box-shadow:inset -4px 0 0 var(--coral)}
+tr.isCancel td{color:var(--mut)}tr.isCancel .nm{text-decoration:line-through}
+.nm{font-weight:700}
+.d1{font-weight:500}.d2{font-size:13px;color:var(--mut)}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:500;white-space:nowrap}
+.t-قدوم{background:light-dark(#ecdfcf,#3b3127);color:light-dark(#6b4e31,#e2c7a7)}.t-انتقال{background:light-dark(#e6e2dd,#2e2b27);color:light-dark(#24211e,#dcd6cf)}.t-مغادرة{background:light-dark(#24211e,#ba9672);color:light-dark(#ecdcc8,#161412)}
+.st-pending{background:light-dark(#f8e4dc,#3a221b);color:var(--coral)}.st-approved{background:light-dark(#ecdfcf,#3b3127);color:light-dark(#6b4e31,#e2c7a7)}.st-rejected{background:var(--card);color:var(--mut)}
+td select{min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 6px;font-size:14px}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.ic{min-height:36px;min-width:44px;border:1px solid var(--line);background:var(--field);border-radius:8px;cursor:pointer;font-size:14px;padding:0 10px}
+.ic.ok{background:var(--gi);color:light-dark(#fff,#161412);border-color:transparent}
+.wa{font-size:13px;color:var(--gi);text-decoration:none;margin-inline-start:6px}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
+.count{font-size:14px;color:var(--mut);margin:0 0 8px}
+@media(max-width:700px){.stack td.acts-td{padding-inline-start:0}.stack td.acts-td::before{display:none}.acts{justify-content:flex-start}}
+</style>
+<main class="wrap" id="appMain" hidden>
+<div class="note" id="migNote" hidden><span>عندك <b id="migN"></b> رحلة محفوظة على هذا الجهاز من النسخة القديمة.</span><button class="btn pri" id="migBtn">انقلها لقاعدة البيانات</button></div>
+<section id="v-trips">
+  <div class="filters">
+    <input id="q" type="search" placeholder="ابحث باسم العميل أو رقمه أو أمر الإيجار">
+    <select id="fWhen" aria-label="الفترة"><option value="all">كل التواريخ</option><option value="today">اليوم</option><option value="week">خلال 7 أيام</option><option value="upcoming">القادمة</option><option value="late">تحتاج متابعة</option><option value="past">السابقة</option><option value="unpaid">بانتظار الدفع</option></select>
+    <select id="fType" aria-label="نوع الرحلة"><option value="">كل الأنواع</option></select>
+    <select id="fStatus" aria-label="الحالة"><option value="">كل الحالات</option></select>
+  </div>
+  <p class="count" id="count"></p>
+  <div id="tableBox"></div>
+</section>
+
+<style>
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
+.calhead h2{margin:0;font-size:24px}.calhead small{display:block;font-size:14px;color:var(--mut);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
+.wd{font-size:13px;color:var(--mut);padding:8px 6px;text-align:center;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+.day{min-height:104px;padding:6px;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;background:var(--bg);text-align:start;border-top:0;border-inline-start:0;display:flex;flex-direction:column;gap:3px;font-size:13px}
+.day.out{background:var(--card);cursor:default}
+.day.now{background:var(--today)}.day.sel{outline:2px solid var(--gi);outline-offset:-2px}
+.dn{display:flex;justify-content:space-between;gap:4px}.dn b{font-size:15px}.dn i{font-style:normal;color:var(--mut);font-size:11px}
+.dc{display:block;padding:1px 6px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.more{color:var(--mut);font-size:12px}
+@media(max-width:600px){.day{min-height:64px;padding:4px}.dc{font-size:0;height:6px;padding:0}.dn i{display:none}}
+.daylist{margin:18px 0}.daylist h3{margin:0 0 8px;font-size:18px}
+</style>
+<section id="v-calendar" hidden>
+  <div class="calhead">
+    <button class="btn" id="prevM" aria-label="الشهر السابق">→</button>
+    <h2 id="mTitle"></h2>
+    <div style="display:flex;gap:8px"><button class="btn" id="thisM">هذا الشهر</button><button class="btn" id="nextM" aria-label="الشهر التالي">←</button></div>
+  </div>
+  <div class="grid" id="cal"></div>
+  <div class="daylist" id="dayList"></div>
+</section>
+
+<style>
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:20px 0 40px}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--field)}
+.box h3{margin:0 0 6px;font-size:19px}.box p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;font-size:14px;margin-bottom:8px;direction:ltr}
+.msg{font-size:14px;color:var(--gi);margin-top:8px;min-height:1.4em}
+</style>
+<section id="v-backup" hidden>
+  <div class="bk">
+    <div class="box">
+      <h3>أين تُحفظ البيانات؟</h3>
+      <p>كل الرحلات محفوظة في قاعدة بيانات الشركة، وتشوفها من أي جهاز بعد ما تسجل دخول. وأي تعديل يسويه زميلك يظهر عندك على طول.</p>
+      <div id="storeInfo"></div>
+    </div>
+    <div class="box">
+      <h3>تصدير إلى Excel</h3>
+      <p>نزّل ملف CSV يفتح في Excel، أو انسخ الجدول والصقه مباشرة في ورقة Excel.</p>
+      <div class="row"><button class="btn pri" id="dlCsv">تنزيل ملف Excel</button><button class="btn" id="cpTsv">نسخ الجدول</button></div>
+      <div class="msg" id="m1"></div>
+    </div>
+    <div class="box">
+      <h3>نسخة احتياطية</h3>
+      <p>نسخة من كل الرحلات بصيغة JSON تحتفظ فيها عندك.</p>
+      <div class="row"><button class="btn pri" id="dlJson">تنزيل نسخة احتياطية</button><button class="btn" id="cpJson">نسخ النسخة</button></div>
+      <div class="msg" id="m2"></div>
+    </div>
+    <div class="box">
+      <h3>استيراد رحلات</h3>
+      <p>من نسخة احتياطية أو من ملف الأداة القديمة. تُضاف الرحلات لقاعدة البيانات كرحلات جديدة.</p>
+      <textarea id="restoreTxt" placeholder="الصق النسخة الاحتياطية هنا"></textarea>
+      <div class="row"><button class="btn pri" id="restoreBtn">استيراد</button><label class="btn" style="display:inline-flex;align-items:center">اختيار ملف<input type="file" id="restoreFile" accept=".json,application/json" hidden></label></div>
+      <div class="msg" id="m3"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-users" hidden>
+  <div class="calhead"><h2>المستخدمين</h2><button class="btn" id="reloadUsers">تحديث</button></div>
+  <p class="count">أي شخص يطلب حساب يظهر هنا بانتظار موافقتك، وما يشوف أي رحلة قبل ما تقبله.</p>
+  <div id="usersBox"></div>
+</section>
+</main>
+
+<style>
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin-top:24px;padding:28px 0 34px;color:var(--mut);font-size:14px}
+footer img{position:absolute;left:0;bottom:0;width:min(420px,60%);opacity:.5;pointer-events:none}
+footer b{color:var(--ink)}
+</style>
+<footer><img data-asset="patg" alt=""><div class="wrap" style="position:relative"><b>شركة رواحل المشاعر</b> · <span dir="ltr">Rawahel Al Mashaer Co.</span><br>نظام داخلي لمتابعة رحلات العملاء.</div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;z-index:20}
+.dlg{background:var(--bg);border-radius:16px;width:min(640px,100%);padding:22px;box-shadow:0 20px 60px #0006;border-top:3px solid var(--gold)}
+.dlg h2{margin:0 0 16px;font-size:24px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fg .full{grid-column:1/-1}
+.fg label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mut)}
+.fg input,.fg select,.fg textarea{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;font-size:16px;color:var(--ink);direction:rtl}
+.fg textarea{padding:10px 12px;min-height:80px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--gi);color:light-dark(#fff,#161412);border-color:transparent}
+.err{color:var(--coral);font-size:14px;min-height:1.3em;margin-top:10px}
+.dfoot{display:flex;gap:8px;justify-content:flex-start;margin-top:8px;flex-wrap:wrap}
+@media(max-width:520px){.fg{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92%;background:#24211e;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:30;box-shadow:0 10px 30px #0005}
+.toast.bad{background:#7a2c1c}
+.toast button{background:var(--gold);color:#24211e;border:0;border-radius:8px;min-height:38px;padding:0 14px;font-weight:700;cursor:pointer}
+</style>
+<div class="ov" id="ov" hidden>
+  <form class="dlg" id="form" novalidate>
+    <h2 id="fTitle">رحلة جديدة</h2>
+    <input type="hidden" id="f-id">
+    <div class="fg">
+      <label class="full">اسم العميل *<input id="f-name" autocomplete="off"></label>
+      <label>التاريخ *<input id="f-date" type="date"></label>
+      <label>الوقت<input id="f-time" type="time"></label>
+      <label>رقم العميل<input id="f-phone" inputmode="tel" autocomplete="off" style="direction:ltr;text-align:right"></label>
+      <label>أمر الإيجار<input id="f-order" autocomplete="off" style="direction:ltr;text-align:right"></label>
+      <div class="full"><div style="font-size:14px;color:var(--mut);margin-bottom:5px">نوع الرحلة</div><div class="seg" id="segType"></div><input type="hidden" id="f-type"></div>
+      <label>حالة الرحلة<select id="f-status"></select></label>
+      <label>حالة الدفع<select id="f-pay"></select></label>
+      <label>عدد الباصات<input id="f-buses" type="number" min="0" inputmode="numeric"></label>
+      <label>المسار / المكان<input id="f-route" autocomplete="off" placeholder="مثال: المطار ← الفندق"></label>
+      <label class="full">ملاحظات<textarea id="f-notes"></textarea></label>
+    </div>
+    <div class="err" id="fErr"></div>
+    <div class="dfoot"><button class="btn pri" type="submit" id="saveBtn">حفظ</button><button class="btn" type="button" id="cancelBtn">إلغاء</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="undoBtn" hidden>تراجع</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="assets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
