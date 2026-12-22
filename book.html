@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلب حجز رحلة | رواحل المشاعر</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24211e;--mut:#7a6e62;--gold:#ba9672;--gd:#9a7a58;--sand:#f7f0e7;--line:#e8ded2;--red:#b4472f;--green:#2f7a52}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-family:"Inter Tight","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+header{background:var(--ink);color:#f4ece2;position:relative;overflow:hidden}
+.hin{max-width:900px;margin:0 auto;padding:20px;display:flex;align-items:center;gap:16px;position:relative}
+.hin img{height:48px;padding-inline-end:16px;border-inline-end:1px solid #ba967266}
+.hin h1{margin:0;font-size:22px;line-height:1.2}
+.hin p{margin:2px 0 0;color:#cdbfae;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+h2{margin:0 0 4px;font-size:21px}
+.lead{margin:0 0 18px;color:var(--mut);font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mut);font-weight:500}
+input,select,textarea{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fdfbf8;padding:0 12px;font-size:16px;color:var(--ink);width:100%}
+textarea{padding:10px 12px;min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:24px 0 10px;gap:10px}
+.sec h3{margin:0;font-size:17px}
+.sec small{color:var(--mut);font-size:13px}
+.legs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.leg{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fdfbf8;display:grid;grid-template-columns:30px 115px 1fr 1fr 150px 100px 80px 36px;gap:8px;align-items:end}
+.leg .n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#f4ece2;display:grid;place-items:center;font:600 14px "Inter Tight";align-self:center}
+.leg label{font-size:12px}
+.leg input,.leg select{min-height:42px;font-size:15px;padding:0 9px;background:#fff}
+.x{width:36px;height:42px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;color:var(--mut)}
+.x:hover{color:var(--red);border-color:var(--red)}
+.btn{min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:500;color:var(--ink);text-decoration:none;display:inline-grid;place-items:center}
+.btn:hover{border-color:var(--gold)}
+.pri{background:var(--gold);border-color:var(--gold);color:#fff}
+.pri:hover{background:var(--gd)}
+.btn:disabled{opacity:.6;cursor:wait}
+.add{width:100%;margin-top:10px;border-style:dashed;color:var(--gd)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.foot p{margin:0;color:var(--mut);font-size:13px;max-width:460px}
+.err{color:var(--red);font-size:14px;margin-top:12px}
+.prev{margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.prev a{color:var(--gd);font-weight:500}
+.done{text-align:center;max-width:640px;margin:0 auto}
+.ok{width:64px;height:64px;border-radius:50%;background:#efe4d6;color:var(--gd);display:grid;place-items:center;margin:0 auto 12px;font-size:28px}
+.ok.acc{background:#e7f1ea;color:var(--green)}.ok.rej{background:#f6e3de;color:var(--red)}
+.rno{display:inline-block;margin:8px 0 4px;font:600 26px "Inter Tight";letter-spacing:.5px;background:var(--sand);padding:4px 16px;border-radius:10px}
+.steps{display:flex;justify-content:space-between;margin:26px 0 8px;position:relative}
+.steps:before{content:"";position:absolute;top:15px;left:16%;right:16%;height:2px;background:var(--line)}
+.st{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.st i{width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:15px}
+.st.on{color:var(--ink);font-weight:500}.st.on i{background:var(--gold);border-color:var(--gold);color:#fff}
+.st.rej i{background:var(--red);border-color:var(--red);color:#fff}.st.rej{color:var(--red)}
+.st.acc i{background:var(--green);border-color:var(--green);color:#fff}.st.acc{color:var(--green)}
+.msg{margin-top:18px;border-radius:12px;padding:14px 16px;text-align:start;font-size:15px;background:var(--sand)}
+.msg.acc{background:#e7f1ea;color:#1f5a3a}.msg.rej{background:#f6e3de;color:#8a2f1d}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;font-weight:700;margin-top:16px}
+.route i{font-style:normal;color:var(--gold);margin:0 8px}
+.lt{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px;text-align:start}
+.lt th{text-align:start;font-weight:500;color:var(--mut);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.lt td{padding:8px;border-bottom:1px solid #f0e8de}
+.save{margin-top:14px;font-size:13px;color:var(--mut)}
+.save input{min-height:38px;font-size:13px;direction:ltr;text-align:left;margin-top:6px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
+@media(max-width:820px){
+ .leg{grid-template-columns:1fr 1fr}
+ .leg .n{grid-column:1;grid-row:1}
+ .leg .x{grid-column:2;grid-row:1;justify-self:end}
+ .leg label:nth-of-type(2){order:1}.leg label:nth-of-type(3){order:2}.leg label:nth-of-type(1){order:3}.leg label:nth-of-type(4){order:4}.leg label:nth-of-type(5){order:5}.leg label:nth-of-type(6){order:6}
+ .hin img{height:40px}.hin h1{font-size:19px}
+ .lt th:nth-child(5),.lt td:nth-child(5){display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="hin"><img src="logo.png" alt="شركة رواحل المشاعر" onerror="this.hidden=true"><div><h1>طلب حجز رحلة</h1><p>عبّ بيانات رحلتك ومساراتها، وبنرد عليك بالقبول أو الاعتذار.</p></div></div></header>
+<main>
+ <div class="prev" id="prev" hidden><span>عندك طلب سابق برقم <b class="num" id="prevNo"></b></span><a href="#" id="prevLink">تابع حالته</a></div>
+
+ <form class="card" id="bookForm" novalidate hidden>
+  <h2>بيانات العميل</h2>
+  <p class="lead">اسم الجهة أو الشخص المسؤول عن الحجز، ورقم نتواصل معه.</p>
+  <div class="grid2">
+   <label>اسم العميل / الجهة<input id="cName" autocomplete="organization" maxlength="120" placeholder="مثال: شركة النور للعمرة"></label>
+   <label>رقم الجوال<input id="cPhone" inputmode="tel" autocomplete="tel" class="num" maxlength="14" placeholder="05xxxxxxxx" style="text-align:right"></label>
+   <label>عدد الركاب التقريبي<input id="cPax" inputmode="numeric" maxlength="5" placeholder="مثال: 120"></label>
+  </div>
+  <div class="sec"><h3>مسارات الرحلة</h3><small>أضف كل مرحلة بترتيبها</small></div>
+  <ol class="legs" id="legs"></ol>
+  <button type="button" class="btn add" id="addLeg">+ إضافة مرحلة</button>
+  <div class="sec"><h3>ملاحظات</h3></div>
+  <textarea id="cNotes" maxlength="1000" placeholder="أي تفاصيل تهمنا: مكان التجمع، نوع الباصات، احتياجات خاصة…"></textarea>
+  <div class="err" id="err" hidden></div>
+  <div class="foot"><p>بعد الإرسال يطلع لك رقم طلب ورابط تتابع منه حالة الحجز، ونتواصل معك على الواتساب أول ما نقبله أو نعتذر عنه.</p><button class="btn pri" type="submit" id="sendBtn" style="min-width:180px">إرسال الطلب</button></div>
+ </form>
+
+ <section class="card done" id="track" hidden>
+  <div class="ok" id="tIcon">✓</div>
+  <h2 id="tTitle">وصلنا طلبك</h2>
+  <p class="lead" style="margin:0">رقم طلبك</p>
+  <div class="rno num" id="tNo"></div>
+  <div class="steps" id="tSteps"></div>
+  <div class="msg" id="tMsg"></div>
+  <div class="route" id="tRoute"></div>
+  <table class="lt"><thead><tr><th>#</th><th>النوع</th><th>المسار</th><th>التاريخ</th><th>الوقت</th><th>الباصات</th></tr></thead><tbody id="tLegs"></tbody></table>
+  <div class="save">احفظ هذا الرابط عشان ترجع تتابع طلبك من أي جهاز:<input id="tLink" readonly onclick="this.select()"></div>
+  <div class="foot" style="justify-content:center"><button class="btn" id="newReq" type="button">طلب حجز جديد</button></div>
+ </section>
+
+ <section class="card done" id="notFound" hidden><h2>ما لقينا هذا الطلب</h2><p class="lead">تأكد من الرابط، أو أرسل طلب جديد.</p><button class="btn pri" type="button" id="nfNew">طلب حجز جديد</button></section>
+ <section class="card done" id="loading"><p class="lead" style="margin:0">جاري التحميل…</p></section>
+</main>
+<footer><b>شركة رواحل المشاعر</b> · <span dir="ltr">Rawahel Al Mashaer Co.</span></footer>
+
+<datalist id="cities"><option>الهفوف</option><option>مكة</option><option>المدينة</option><option>جدة</option><option>مطار جدة</option><option>مطار المدينة</option><option>الرياض</option><option>الدمام</option><option>الطائف</option><option>المشاعر</option></datalist>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb=window.supabase.createClient('https://kdtfjbesyremswrxpoub.supabase.co','sb_publishable_drhARhYHnYL1Fm0Fq22X5A_kn_vvvSY',{auth:{persistSession:false,autoRefreshToken:false}});
+const $=id=>document.getElementById(id);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const G=(s,o)=>{try{return pd(s).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',o)}catch(e){return s}};
+const TYPES=['قدوم','انتقال','مغادرة'];
+const KEY='rawahel_booking';
+const L=(type,from,to,date,time,buses)=>({type,from,to,date,time,buses});
+const isTok=s=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||''));
+const ERR={BK_NAME:'اكتب اسم العميل أو الجهة.',BK_PHONE:'رقم الجوال لازم يكون 10 أرقام ويبدأ بـ 05.',BK_LEGS:'أضف مرحلة وحدة على الأقل (بحد أقصى 15).',BK_LEG:'عبّ من وإلى والتاريخ في كل مرحلة.',BK_DATE:'تاريخ إحدى المراحل غير صحيح أو قديم.',BK_TOO_MANY:'عندك طلبات كثيرة بانتظار الرد. انتظر ردنا عليها أول.',BK_BUSY:'الطلبات كثيرة الحين. جرّب بعد شوي.'};
+const errMsg=e=>{const m=String(e?.message||e||'');for(const k in ERR)if(m.includes(k))return ERR[k];return 'صار خطأ في الإرسال. تأكد من الاتصال وجرب مرة ثانية.'};
+function view(v){for(const id of ['bookForm','track','notFound','loading'])$(id).hidden=id!==v;window.scrollTo(0,0)}
+
+/* ---------- form ---------- */
+let legs=[];
+function legRow(l,i){return `<li class="leg" data-i="${i}"><span class="n">${i+1}</span>
+ <label>النوع<select data-k="type">${TYPES.map(t=>`<option${t===l.type?' selected':''}>${t}</option>`).join('')}</select></label>
+ <label>من<input data-k="from" list="cities" maxlength="60" value="${E(l.from)}" placeholder="المدينة"></label>
+ <label>إلى<input data-k="to" list="cities" maxlength="60" value="${E(l.to)}" placeholder="المدينة"></label>
+ <label>التاريخ<input type="date" data-k="date" value="${E(l.date)}" min="${new Date().toISOString().slice(0,10)}"></label>
+ <label>الوقت<input type="time" data-k="time" value="${E(l.time)}"></label>
+ <label>الباصات<input data-k="buses" inputmode="numeric" maxlength="3" class="num" value="${E(l.buses)}" style="text-align:right"></label>
+ <button type="button" class="x" data-del title="حذف المرحلة" aria-label="حذف المرحلة ${i+1}"${legs.length<2?' hidden':''}>✕</button></li>`}
+function drawLegs(){$('legs').innerHTML=legs.map(legRow).join('');$('addLeg').hidden=legs.length>=15}
+$('legs').addEventListener('input',e=>{const k=e.target.dataset.k;if(k)legs[+e.target.closest('.leg').dataset.i][k]=e.target.value});
+$('legs').addEventListener('click',e=>{if(e.target.closest('[data-del]')){legs.splice(+e.target.closest('.leg').dataset.i,1);drawLegs()}});
+$('addLeg').onclick=()=>{const p=legs[legs.length-1];legs.push(L(TYPES[Math.min(TYPES.indexOf(p.type)+1,2)],p.to,p.to===legs[0].from?'':legs[0].from,'','',p.buses));drawLegs();$('legs').lastElementChild.querySelector('[data-k=date]').focus()};
+function newForm(){history.replaceState(null,'',location.pathname);$('bookForm').reset();legs=[L('قدوم','','','','','')];drawLegs();$('err').hidden=true;showPrev();view('bookForm')}
+function showPrev(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ if(s&&isTok(s.token)){$('prevNo').textContent=s.ref;$('prevLink').href='?t='+s.token;$('prev').hidden=false}else $('prev').hidden=true}
+
+$('bookForm').addEventListener('submit',async e=>{e.preventDefault();
+ const name=$('cName').value.trim(),phone=$('cPhone').value.replace(/\D/g,''),errs=[];
+ if(name.length<2)errs.push(ERR.BK_NAME);
+ if(!/^05\d{8}$/.test(phone)&&!/^9665\d{8}$/.test(phone))errs.push(ERR.BK_PHONE);
+ legs.forEach((l,i)=>{if(!l.from.trim()||!l.to.trim()||!l.date)errs.push(`المرحلة ${i+1}: عبّ من وإلى والتاريخ.`)});
+ if(errs.length){$('err').innerHTML=errs.map(E).join('<br>');$('err').hidden=false;return}
+ $('err').hidden=true;$('sendBtn').disabled=true;$('sendBtn').textContent='جاري الإرسال…';
+ const {data,error}=await sb.rpc('submit_booking',{p:{name,phone,pax:$('cPax').value.replace(/\D/g,''),notes:$('cNotes').value,legs}});
+ $('sendBtn').disabled=false;$('sendBtn').textContent='إرسال الطلب';
+ if(error){$('err').textContent=errMsg(error);$('err').hidden=false;return}
+ try{localStorage.setItem(KEY,JSON.stringify({ref:data.ref,token:data.token}))}catch(e){}
+ history.replaceState(null,'','?t='+data.token);
+ await loadTrack(data.token);
+});
+$('newReq').onclick=newForm;$('nfNew').onclick=newForm;
+
+/* ---------- tracking ---------- */
+let pollT,curTok;
+async function loadTrack(tok){
+ curTok=tok;clearInterval(pollT);
+ const {data,error}=await sb.rpc('booking_status',{p_token:tok});
+ if(error||!data){view('notFound');return}
+ renderTrack(data);view('track');
+ if(data.status==='pending')pollT=setInterval(async()=>{if(document.visibilityState!=='visible')return;const r=await sb.rpc('booking_status',{p_token:curTok});if(r.data){renderTrack(r.data);if(r.data.status!=='pending')clearInterval(pollT)}},30000);
+}
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&curTok&&!$('track').hidden){const r=await sb.rpc('booking_status',{p_token:curTok});if(r.data)renderTrack(r.data)}});
+function renderTrack(r){
+ const s=r.status,ls=r.legs||[];
+ $('tNo').textContent=r.ref;
+ $('tIcon').className='ok'+(s==='accepted'?' acc':s==='rejected'?' rej':'');$('tIcon').textContent=s==='rejected'?'✕':'✓';
+ $('tTitle').textContent=s==='accepted'?'تم قبول حجزك':s==='rejected'?'نعتذر عن هذا الطلب':'وصلنا طلبك';
+ $('tSteps').innerHTML=`<div class="st on"><i>✓</i>تم الاستلام</div><div class="st on"><i>${s==='pending'?'…':'✓'}</i>قيد المراجعة</div><div class="st ${s==='accepted'?'acc':s==='rejected'?'rej':''}"><i>${s==='accepted'?'✓':s==='rejected'?'✕':'3'}</i>${s==='rejected'?'مرفوض':'مقبول'}</div>`;
+ const m=$('tMsg');m.className='msg'+(s==='accepted'?' acc':s==='rejected'?' rej':'');
+ m.innerHTML=s==='accepted'?`تم تأكيد رحلتك${r.order_no?` برقم أمر الإيجار <b class="num">${E(r.order_no)}</b>`:''}. بيتواصل معك فريق الحركة قبل موعد أول مرحلة.`
+  :s==='rejected'?`${r.reason?`<b>السبب:</b> ${E(r.reason)}<br>`:''}تقدر ترسل طلب جديد بتاريخ ثاني.`
+  :'طلبك عند فريق الحجوزات الحين. أول ما نقبله أو نعتذر عنه بتتحدث هذي الصفحة، وبنتواصل معك على الواتساب.';
+ $('tRoute').innerHTML=ls.length?[ls[0].from,...ls.map(l=>l.to)].map(c=>`<span>${E(c)}</span>`).join('<i>←</i>'):'';
+ $('tLegs').innerHTML=ls.map((l,i)=>`<tr><td class="num">${i+1}</td><td>${E(l.type)||'—'}</td><td>${E(l.from)} <span style="color:var(--gold)">←</span> ${E(l.to)}</td><td>${G(l.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</td><td class="num">${E(l.time)||'—'}</td><td class="num">${E(l.buses)||'—'}</td></tr>`).join('');
+ $('tLink').value=location.origin+location.pathname+'?t='+curTok;
+}
+
+/* ---------- boot ---------- */
+const t0=new URLSearchParams(location.search).get('t');
+if(isTok(t0))loadTrack(t0);else newForm();
+</script>
+</body>
+</html>
